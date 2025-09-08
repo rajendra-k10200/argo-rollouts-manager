@@ -792,8 +792,11 @@ func makeTestReconciler(obj ...client.Object) *RolloutManagerReconciler {
 	cl := fake.NewClientBuilder().WithScheme(s).WithStatusSubresource(obj...).WithObjects(obj...).Build()
 
 	return &RolloutManagerReconciler{
-		Client:                       cl,
-		Scheme:                       s,
+		Client: cl,
+		Scheme: s,
+		ArgoRolloutsCustomLabel: map[string]string{
+			"custom1": "value",
+		},
 		OpenShiftRoutePluginLocation: "file://non-empty-test-url", // Set a non-real, non-empty value for unit tests: override this to test a specific value
 	}
 }
